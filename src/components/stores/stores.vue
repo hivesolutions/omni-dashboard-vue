@@ -86,6 +86,7 @@ import {
     dimensions,
     formatSeparators,
     imageName,
+    isVisibleStore,
     keyPage,
     languageLocale,
     lastYear,
@@ -175,6 +176,7 @@ export const Stores = {
             this.dataLy = null;
             this.dataLyMtd = null;
             this.timeout = null;
+            this.storesInfo = null;
         },
         show: function() {
             this.isVisible = true;
@@ -379,16 +381,13 @@ export const Stores = {
             let stores = Object.keys(data).map(k => [k, data[k]]);
 
             // stores the complete set of stores according to their object
-            // identifier, then filters the stores that are not marked as non
-            // dashboard stores (metadata's `dashboard` value is set to `false`)
+            // identifier, then filters the functional units that are not open
+            // stores of the instance (eg: warehouses, closed stores) and the
+            // stores marked as non dashboard (metadata's `dashboard` is `false`)
             stores = stores.sort((a, b) =>
                 this._storeNumber(a[0], a[1]) > this._storeNumber(b[0], b[1]) ? 1 : -1
             );
-            stores = stores.filter(v =>
-                [undefined, true].includes(
-                    ((storesInfo[v[1].name] || { metadata: {} }).metadata || {}).dashboard
-                )
-            );
+            stores = stores.filter(v => isVisibleStore(v[1], storesInfo[v[0]]));
 
             // builds the cards in a list of their own, replacing the ones
             // shown at once, so that refreshes running at the same time (eg:
@@ -617,7 +616,7 @@ export const Stores = {
                     number_records: -1
                 }
             });
-            this.storesInfo = Object.fromEntries(stores.map(v => [v.name, v]));
+            this.storesInfo = Object.fromEntries(stores.map(v => [v.object_id, v]));
             return this.storesInfo;
         },
         _getStatsLy: async function(date, span, unit) {
@@ -635,9 +634,9 @@ export const Stores = {
                 return null;
             }
         },
-        _getStoreInfo: async function(name) {
+        _getStoreInfo: async function(objectId) {
             const storesInfo = await this._getStoresInfo();
-            return storesInfo[name];
+            return storesInfo[objectId];
         },
         _storeNumber: function(objectId, store) {
             if (!store.name) return -1;
