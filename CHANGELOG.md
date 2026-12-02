@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Warehouses and closed stores showing up as store cards
 * Login errors such as a wrong password never showing a message - [#33](https://github.com/hivesolutions/omni-dashboard-vue/issues/33)
 * Buttons running their action twice on each click - [#34](https://github.com/hivesolutions/omni-dashboard-vue/issues/34)
+* Extra space at the top of the store cards when a store has a long name
 
 ## [0.2.0] - 2023-02-15
 

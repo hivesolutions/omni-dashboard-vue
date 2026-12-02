@@ -7,6 +7,7 @@
 <style scoped>
 .slide {
     display: inline-block;
+    vertical-align: top;
 }
 </style>
 

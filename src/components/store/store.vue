@@ -223,6 +223,13 @@
     text-transform: uppercase;
 }
 
+.store .results.results-main .day {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 200%;
+}
+
 .store .results .weekday {
     font-size: 15px;
     line-height: 15px;
