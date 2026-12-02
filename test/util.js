@@ -372,6 +372,51 @@ describe("Util", function() {
         });
     });
 
+    describe("#isVisibleStore()", function() {
+        const store = { name: "1-Store" };
+        it("should show the global values", () => {
+            assert.strictEqual(util.isVisibleStore({ name: "global" }, undefined), true);
+        });
+        it("should show the open stores", () => {
+            assert.strictEqual(util.isVisibleStore(store, { activity: 1, metadata: {} }), true);
+        });
+        it("should show the stores without activity", () => {
+            assert.strictEqual(util.isVisibleStore(store, { metadata: {} }), true);
+        });
+        it("should hide the functional units that are not stores", () => {
+            assert.strictEqual(
+                util.isVisibleStore({ name: "Warehouse - North" }, undefined),
+                false
+            );
+            assert.strictEqual(util.isVisibleStore({}, undefined), false);
+        });
+        it("should hide the closed and replaced stores", () => {
+            assert.strictEqual(util.isVisibleStore(store, { activity: 2, metadata: {} }), false);
+            assert.strictEqual(util.isVisibleStore(store, { activity: 3, metadata: {} }), false);
+            assert.strictEqual(util.isVisibleStore(store, { activity: 2 }), false);
+            assert.strictEqual(
+                util.isVisibleStore(store, { activity: 2, metadata: { dashboard: true } }),
+                false
+            );
+        });
+        it("should hide the stores out of the dashboard", () => {
+            assert.strictEqual(
+                util.isVisibleStore(store, { activity: 1, metadata: { dashboard: false } }),
+                false
+            );
+        });
+        it("should show the stores marked for the dashboard", () => {
+            assert.strictEqual(
+                util.isVisibleStore(store, { activity: 1, metadata: { dashboard: true } }),
+                true
+            );
+        });
+        it("should show the stores without metadata", () => {
+            assert.strictEqual(util.isVisibleStore(store, { activity: 1 }), true);
+            assert.strictEqual(util.isVisibleStore(store, { activity: 1, metadata: null }), true);
+        });
+    });
+
     describe("#valueAt()", function() {
         const values = [10, 20, 30, 40];
 

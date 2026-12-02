@@ -317,6 +317,17 @@ export const totalStore = store => ({
     number_entries: [store.number_entries.reduce((a, b) => a + b, 0.0)]
 });
 
+export const isVisibleStore = (store, info) => {
+    // the global values are always shown, while the other functional units
+    // are only shown when they're stores (eg: not warehouses), open (not
+    // closed or replaced, the activity being unset in older Omni versions)
+    // and not hidden in their metadata (`dashboard` value set to `false`)
+    if (store.name === "global") return true;
+    if (!info) return false;
+    if (![undefined, 1].includes(info.activity)) return false;
+    return [undefined, true].includes((info.metadata || {}).dashboard);
+};
+
 export const valueAt = (values, end, date, unit = "day") => {
     if (!values) return null;
     let offset;
