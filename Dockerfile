@@ -16,7 +16,7 @@ ENV CORS=1
 ENV BASE_PATH=/app/dist
 ENV NODE_ENV=production
 
-ADD .eslintrc.js /app/
+ADD eslint.config.mjs /app/
 ADD index.html.tpl /app/
 ADD package.json /app/
 ADD webpack.config.js /app/

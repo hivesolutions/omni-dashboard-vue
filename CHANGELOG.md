@@ -26,9 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Login restyled to match the settings - [#25](https://github.com/hivesolutions/omni-dashboard-vue/issues/25)
 * Tests and build no longer checked on Node.js 20, which has reached end of life
 * Line endings of the files normalized to LF
+* Migrated to ESLint 9 with the flat config format
 
 ### Fixed
 
+* Security updates of the dependencies
 * Production build failing on fresh installs
 * Docker image build failing on the unsupported Node.js 14 repository - [#7](https://github.com/hivesolutions/omni-dashboard-vue/issues/7)
 * Blank page in production builds - [#10](https://github.com/hivesolutions/omni-dashboard-vue/issues/10)
